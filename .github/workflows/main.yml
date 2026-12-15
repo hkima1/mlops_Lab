@@ -25,3 +25,10 @@ jobs:
         run: |
           source venv/bin/activate
           python ml_pipeline.py
+
+      - name: Upload generated plots
+        uses: actions/upload-artifact@v4
+        with:
+          name: ml-pipeline-plots
+          path: artifacts/plots/*.png
+          if-no-files-found: error

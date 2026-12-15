@@ -1,6 +1,13 @@
+from pathlib import Path
+
 import pandas as pd
 import matplotlib
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+
+PLOT_DIR = Path("artifacts/plots")
+PLOT_DIR.mkdir(parents=True, exist_ok=True)
+
 # Load Iris dataset
 data = pd.read_csv('https://raw.githubusercontent.com/mwaskom/seaborn-data/master/iris.csv')
 # Display the first few rows
@@ -12,20 +19,24 @@ print(data.describe())
 print("Missing values in the dataset:\n", data.isnull().sum())
 
 data.hist(figsize=(8, 6))
-plt.show()
+plt.savefig(PLOT_DIR / "iris_histograms.png", bbox_inches="tight")
+plt.close()
 
 
 import seaborn as sns
-sns.pairplot(data, hue='species', markers=["o", "s", "D"])
-plt.show()
+pairplot = sns.pairplot(data, hue='species', markers=["o", "s", "D"])
+pairplot.savefig(PLOT_DIR / "iris_pairplot.png", bbox_inches="tight")
+plt.close(pairplot.fig)
 
 sns.boxplot(x='species', y='sepal_length', data=data)
 plt.title('Sepal Length Distribution by Species')
-plt.show()
+plt.savefig(PLOT_DIR / "iris_sepal_length_boxplot.png", bbox_inches="tight")
+plt.close()
 
 sns.violinplot(x='species', y='petal_length', data=data)
 plt.title('Petal Length Distribution by Species')
-plt.show()
+plt.savefig(PLOT_DIR / "iris_petal_length_violinplot.png", bbox_inches="tight")
+plt.close()
 
 # Create a new feature: sepal_area
 data['sepal_area'] = data['sepal_length'] * data['sepal_width']
