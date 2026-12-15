@@ -18,4 +18,4 @@ pip install -r requirements.txt
 - name: Run pipeline
 run: |
 source venv/bin/activate
-python ml_pipeline.py4.
+python ml_pipeline.py
